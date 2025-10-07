@@ -123,7 +123,7 @@ export default function ContactForm() {
             <Phone className="mt-1 h-5 w-5 text-primary" />
             <div>
               <p className="font-semibold">Phone</p>
-              <p className="text-muted-foreground">+1 (555) 123-4567</p>
+              <p className="text-muted-foreground">+91 720-787-5252</p>
             </div>
           </div>
           <div className="flex items-start gap-3" data-testid="contact-info-address">
