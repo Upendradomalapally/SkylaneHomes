@@ -45,7 +45,7 @@ export default function Hero() {
           >
             Luxury Living,
             <br />
-            <span className="text-primary">Affordable Dreams</span>
+            <span className="text-[#baba20]">Affordable Dreams</span>
           </motion.h1>
           
           <motion.p
