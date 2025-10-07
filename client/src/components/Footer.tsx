@@ -1,0 +1,94 @@
+import { Home, Mail, Phone, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const socialLinks = [
+    { icon: Facebook, label: "Facebook", href: "#" },
+    { icon: Twitter, label: "Twitter", href: "#" },
+    { icon: Instagram, label: "Instagram", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "#" }
+  ];
+
+  return (
+    <footer className="border-t bg-card" data-testid="footer">
+      <div className="container mx-auto px-4 py-12 md:py-16">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="mb-4 flex items-center gap-2">
+              <Home className="h-6 w-6 text-primary" />
+              <h3 className="text-xl font-bold">Skylane Homes</h3>
+            </div>
+            <p className="mb-6 text-muted-foreground">
+              Building luxury apartments at affordable prices, disrupting the construction market with innovation and quality.
+            </p>
+            <div className="flex gap-2">
+              {socialLinks.map((social) => (
+                <Button
+                  key={social.label}
+                  size="icon"
+                  variant="ghost"
+                  asChild
+                  data-testid={`button-social-${social.label.toLowerCase()}`}
+                >
+                  <a href={social.href} aria-label={social.label}>
+                    <social.icon className="h-5 w-5" />
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="mb-4 text-lg font-semibold">Quick Links</h4>
+            <ul className="space-y-2">
+              <li>
+                <a href="#home" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-about">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="#latitude-17" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-projects">
+                  Our Projects
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-contact">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 text-lg font-semibold">Contact Info</h4>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-2" data-testid="footer-email">
+                <Mail className="mt-1 h-5 w-5 text-primary" />
+                <span className="text-muted-foreground">info@skylanehomes.com</span>
+              </li>
+              <li className="flex items-start gap-2" data-testid="footer-phone">
+                <Phone className="mt-1 h-5 w-5 text-primary" />
+                <span className="text-muted-foreground">+1 (555) 123-4567</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 text-lg font-semibold">Our Mission</h4>
+            <p className="text-muted-foreground">
+              To make luxury living accessible to everyone through smart construction and innovative design.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t pt-8 text-center text-muted-foreground">
+          <p data-testid="text-copyright">
+            © {currentYear} Skylane Homes. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

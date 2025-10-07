@@ -1,0 +1,140 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+export default function ContactForm() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    toast({
+      title: "Message Sent!",
+      description: "We'll get back to you within 24 hours.",
+    });
+    setFormData({ name: "", email: "", phone: "", message: "" });
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true, amount: 0.3 }}
+      className="h-full"
+    >
+      <Card className="h-full p-8 md:p-10" data-testid="card-contact-form">
+        <div className="mb-8">
+          <h2 className="mb-3 text-4xl font-bold md:text-5xl" data-testid="heading-contact">
+            Get in Touch
+          </h2>
+          <p className="text-lg text-muted-foreground" data-testid="text-contact-tagline">
+            Let's discuss your dream home
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mb-8 space-y-6" data-testid="form-contact">
+          <div>
+            <Label htmlFor="name" className="text-base">Name *</Label>
+            <Input
+              id="name"
+              type="text"
+              placeholder="Your full name"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              required
+              className="mt-2"
+              data-testid="input-name"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="email" className="text-base">Email *</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="your.email@example.com"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              required
+              className="mt-2"
+              data-testid="input-email"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="phone" className="text-base">Phone *</Label>
+            <Input
+              id="phone"
+              type="tel"
+              placeholder="+1 (555) 000-0000"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              required
+              className="mt-2"
+              data-testid="input-phone"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="message" className="text-base">Message *</Label>
+            <Textarea
+              id="message"
+              placeholder="Tell us about your requirements..."
+              value={formData.message}
+              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              required
+              className="mt-2 min-h-[120px]"
+              data-testid="input-message"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            data-testid="button-submit-contact"
+          >
+            Send Message <Send className="ml-2 h-5 w-5" />
+          </Button>
+        </form>
+
+        <div className="space-y-4 border-t pt-8">
+          <div className="flex items-start gap-3" data-testid="contact-info-email">
+            <Mail className="mt-1 h-5 w-5 text-primary" />
+            <div>
+              <p className="font-semibold">Email</p>
+              <p className="text-muted-foreground">info@skylanehomes.com</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3" data-testid="contact-info-phone">
+            <Phone className="mt-1 h-5 w-5 text-primary" />
+            <div>
+              <p className="font-semibold">Phone</p>
+              <p className="text-muted-foreground">+1 (555) 123-4567</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3" data-testid="contact-info-address">
+            <MapPin className="mt-1 h-5 w-5 text-primary" />
+            <div>
+              <p className="font-semibold">Visit Us</p>
+              <p className="text-muted-foreground">123 Construction Ave, Suite 500</p>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </motion.div>
+  );
+}
