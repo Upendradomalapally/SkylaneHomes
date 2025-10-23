@@ -16,16 +16,16 @@ export default function Latitude17() {
   ];
 
   const amenities = [
-    "Gym",
-    "Indoor play area/party hall",
-    "Totlot",
-    "Bio environment",
-    "Park",
-    "Lift",
-    "24/7 CCTV surveillance",
-    "Power backup systems for uninterrupted electricity",
-    "Open terrace Yoga studio",
-    "Reserved parking spaces for residents and guests"
+    "Fully-Equipped Gymnasium",
+    "Indoor Play Area / Party Hall",
+    "Totlot / Kids Play Area",
+    "Bio Environment",
+    "Landscaped Park",
+    "Elevator / Lift Access",
+    "24/7 CCTV Surveillance",
+    "Power Backup for Uninterrupted Electricity",
+    "Open Terrace Yoga Studio",
+    "Reserved Parking for Residents & Guests"
   ];
 
   const locationHighlights = [
@@ -150,11 +150,11 @@ export default function Latitude17() {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                   viewport={{ once: true }}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-3"
                   data-testid={`amenity-${index}`}
                 >
-                  <div className="h-2 w-2 rounded-full bg-primary" />
-                  <span className="text-lg">{amenity}</span>
+                  <div className="h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
+                  <span className="text-base font-medium text-foreground">{amenity}</span>
                 </motion.div>
               ))}
             </div>
