@@ -175,9 +175,8 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
             >
               <Button
-                size="lg"
                 variant="outline"
-                className="border-2 border-white/40 bg-white/5 px-8 py-6 text-lg font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-white/60 hover:bg-white/10"
+                className="border-2 border-white/40 bg-white/5 px-8 py-3.5 text-base font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-white/60 hover:bg-white/10 hover:scale-105"
                 onClick={() => scrollToSection("contact")}
                 data-testid="button-contact-us"
               >
