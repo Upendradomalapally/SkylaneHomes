@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function ContactForm() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -17,20 +18,32 @@ export default function ContactForm() {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     
-    const emailBody = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0APhone: ${formData.phone}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-    const mailtoLink = `mailto:skylanehomes.sh@gmail.com?subject=Contact Form Submission from ${encodeURIComponent(formData.name)}&body=${emailBody}`;
-    
-    window.location.href = mailtoLink;
-    
-    toast({
-      title: "Opening Email Client",
-      description: "Your message will be sent to skylanehomes.sh@gmail.com",
-    });
-    
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    try {
+      const emailBody = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0APhone: ${formData.phone}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      const mailtoLink = `mailto:skylanehomes.sh@gmail.com?subject=Contact Form Submission from ${encodeURIComponent(formData.name)}&body=${emailBody}`;
+      
+      window.location.href = mailtoLink;
+      
+      toast({
+        title: "Opening Email Client ✉️",
+        description: "Please send the email from your email client to complete your message submission.",
+        duration: 5000,
+      });
+      
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try calling us directly at +91 720-787-5252",
+        variant: "destructive",
+      });
+    } finally {
+      setTimeout(() => setIsSubmitting(false), 1000);
+    }
   };
 
   return (
@@ -111,9 +124,18 @@ export default function ContactForm() {
             type="submit"
             size="lg"
             className="w-full"
+            disabled={isSubmitting}
             data-testid="button-submit-contact"
           >
-            Send Message <Send className="ml-2 h-5 w-5" />
+            {isSubmitting ? (
+              <>
+                <span className="animate-pulse">Sending...</span>
+              </>
+            ) : (
+              <>
+                Send Message <Send className="ml-2 h-5 w-5" />
+              </>
+            )}
           </Button>
         </form>
 
