@@ -1,5 +1,6 @@
-import { Home, Mail, Phone, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react";
+import { Mail, Phone, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import houseIcon from "@assets/house-icon.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -16,8 +17,16 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="mb-4 flex items-center gap-2">
-              <Home className="h-6 w-6 text-primary" />
+            <div className="mb-4 flex items-center gap-3">
+              <img 
+                src={houseIcon} 
+                alt="Skylane Homes Icon" 
+                className="h-12 w-12 object-contain"
+                style={{ 
+                  filter: 'brightness(1.1) contrast(1.2)',
+                  mixBlendMode: 'multiply' 
+                }}
+              />
               <h3 className="text-xl font-bold">Skylane Homes</h3>
             </div>
             <p className="mb-6 text-muted-foreground">

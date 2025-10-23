@@ -47,23 +47,17 @@ export default function Navigation() {
           <div className="flex h-16 items-center justify-between md:h-20">
             <button 
               onClick={() => scrollToSection("home")}
-              className="flex items-center gap-3 hover-elevate rounded-md px-3 py-2"
+              className="flex items-center gap-3 hover-elevate rounded-md px-2 py-2"
               data-testid="button-logo"
             >
               <img 
                 src={logoImage} 
                 alt="Skylane Homes Logo" 
                 className={cn(
-                  "h-14 w-14 object-contain transition-all",
-                  isScrolled ? "brightness-100" : "brightness-110"
+                  "h-16 w-auto object-contain transition-all md:h-20",
+                  isScrolled ? "brightness-100" : "drop-shadow-lg"
                 )}
               />
-              <span className={cn(
-                "text-xl font-bold transition-colors",
-                isScrolled ? "text-foreground" : "text-white"
-              )}>
-                Skylane Homes
-              </span>
             </button>
 
             <div className="hidden items-center gap-8 md:flex">

@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Home } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import heroImage from "@assets/generated_images/Luxury_apartment_building_exterior_2f35c165.png";
+import houseIcon from "@assets/house-icon.png";
 
 export default function Hero() {
   const scrollToSection = (id: string) => {
@@ -28,13 +29,22 @@ export default function Hero() {
           className="max-w-5xl text-center"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mb-6 flex items-center justify-center gap-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mb-8 flex items-center justify-center"
           >
-            <Home className="h-8 w-8 text-primary" />
-            <h3 className="text-2xl font-medium text-white md:text-3xl">Skylane Homes</h3>
+            <div className="relative">
+              <img 
+                src={houseIcon} 
+                alt="Skylane Homes" 
+                className="h-32 w-32 object-contain drop-shadow-2xl md:h-40 md:w-40"
+                style={{ 
+                  filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.5)) brightness(1.2) contrast(1.1)',
+                  mixBlendMode: 'screen'
+                }}
+              />
+            </div>
           </motion.div>
           
           <motion.h1
