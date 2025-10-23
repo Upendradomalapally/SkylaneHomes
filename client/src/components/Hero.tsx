@@ -67,7 +67,7 @@ export default function Hero() {
           >
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover-elevate active-elevate-2"
+              className="bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:from-amber-600 hover:to-orange-600 hover-elevate active-elevate-2"
               onClick={() => scrollToSection("latitude-17")}
               data-testid="button-explore-project"
             >
