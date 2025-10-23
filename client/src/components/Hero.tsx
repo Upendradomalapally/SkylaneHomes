@@ -46,7 +46,7 @@ export default function Hero() {
           >
             Luxury Living,
             <br />
-            <span className="text-[#baba20]">Affordable Dreams</span>
+            <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 bg-clip-text text-transparent">Affordable Dreams</span>
           </motion.h1>
           
           <motion.p

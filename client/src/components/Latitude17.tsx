@@ -183,7 +183,7 @@ export default function Latitude17() {
                   <Plane className="h-6 w-6 text-primary" />
                 </div>
                 <div>
-                  <h4 className="mb-1 text-xl font-semibold">Airport</h4>
+                  <h4 className="mb-1 text-xl font-semibold">International Airport</h4>
                   <p className="text-muted-foreground">Within 7 kms</p>
                 </div>
               </motion.div>
