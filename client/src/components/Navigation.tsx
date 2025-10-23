@@ -55,12 +55,14 @@ export default function Navigation() {
                 alt="Skylane Homes Logo" 
                 className={cn(
                   "h-12 w-auto object-contain transition-all md:h-14",
-                  isScrolled ? "brightness-100" : "brightness-110"
+                  isScrolled ? "brightness-100 drop-shadow-md" : "brightness-110 drop-shadow-[0_2px_8px_rgba(251,191,36,0.3)]"
                 )}
               />
               <span className={cn(
-                "text-xl font-bold transition-colors",
-                isScrolled ? "text-foreground" : "text-white"
+                "text-xl font-bold transition-all duration-300",
+                isScrolled 
+                  ? "bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent" 
+                  : "bg-gradient-to-r from-amber-200 to-yellow-100 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(251,191,36,0.3)]"
               )}>
                 Skylane Homes
               </span>
