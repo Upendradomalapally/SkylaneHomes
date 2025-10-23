@@ -1,38 +1,18 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type ContactSubmission } from "@shared/schema";
 
-// modify the interface with any CRUD methods
-// you might need
+// Storage interface for future backend implementation
+// Currently, contact form uses mailto: links
+// To implement backend storage, uncomment and expand this interface
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Example: saveContactSubmission(submission: ContactSubmission): Promise<void>;
+  // Add your storage methods here when implementing backend email service
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
-  }
+  // Placeholder storage class
+  // Implement methods here when adding backend functionality
+  constructor() {}
 }
 
 export const storage = new MemStorage();

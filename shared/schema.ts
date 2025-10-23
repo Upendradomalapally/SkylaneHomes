@@ -1,18 +1,11 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+// Schema file for shared types and data models
+// Currently using in-memory storage - no database schemas needed
+// Add Drizzle schemas here if you implement database persistence in the future
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
-
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type ContactSubmission = {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  submittedAt: Date;
+};
