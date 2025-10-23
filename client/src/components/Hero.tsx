@@ -108,7 +108,7 @@ export default function Hero() {
               }}
             >
               <motion.h2 
-                className="inline-block bg-gradient-to-r from-amber-500 via-orange-400 to-amber-600 bg-clip-text text-6xl font-bold leading-tight text-transparent md:text-8xl lg:text-9xl"
+                className="inline-block bg-gradient-to-r from-yellow-400 via-yellow-300 to-amber-400 bg-clip-text text-6xl font-bold leading-tight text-transparent md:text-8xl lg:text-9xl"
                 animate={{ 
                   backgroundPosition: ['0%', '100%', '0%']
                 }}
@@ -119,7 +119,7 @@ export default function Hero() {
                 }}
                 style={{ 
                   backgroundSize: '200% auto',
-                  filter: 'drop-shadow(0 4px 20px rgba(251,146,60,0.5))'
+                  filter: 'drop-shadow(0 4px 20px rgba(250,204,21,0.6))'
                 }}
               >
                 Affordable Dreams
