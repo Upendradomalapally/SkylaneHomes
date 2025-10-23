@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Home } from "lucide-react";
-import heroImage from "@assets/generated_images/Luxury_apartment_building_exterior_2f35c165.png";
+import heroImage from "@assets/latitude17-building.jpeg";
 
 export default function Hero() {
   const scrollToSection = (id: string) => {
