@@ -29,7 +29,7 @@ export default function Latitude17() {
   ];
 
   const locationHighlights = [
-    { label: "Airport", distance: "Within 7 kms" },
+    { label: "International Airport", distance: "Within 7 kms" },
     { label: "Upcoming State High Court", distance: "Within 5 kms" },
     { label: "Shopping Mall", distance: "Within 5 kms" }
   ];
