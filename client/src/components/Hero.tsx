@@ -148,8 +148,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
             >
               <Button
-                size="lg"
-                className="group relative overflow-hidden bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-6 text-lg font-semibold text-white shadow-[0_8px_30px_rgba(251,146,60,0.4)] transition-all duration-300 hover:from-amber-600 hover:to-orange-600 hover:shadow-[0_12px_40px_rgba(251,146,60,0.6)]"
+                className="group relative overflow-hidden bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-3.5 text-base font-semibold text-white shadow-[0_6px_25px_rgba(251,146,60,0.35)] transition-all duration-300 hover:from-amber-600 hover:to-orange-600 hover:shadow-[0_10px_35px_rgba(251,146,60,0.5)] hover:scale-105"
                 onClick={() => scrollToSection("latitude-17")}
                 data-testid="button-explore-project"
               >
