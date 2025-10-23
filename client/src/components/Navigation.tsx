@@ -47,7 +47,7 @@ export default function Navigation() {
           <div className="flex h-16 items-center justify-between md:h-20">
             <button 
               onClick={() => scrollToSection("home")}
-              className="flex items-center gap-3 hover-elevate rounded-md px-3 py-2"
+              className="flex items-center gap-3 hover-elevate rounded-md px-3 py-2 transition-all duration-300"
               data-testid="button-logo"
             >
               <img 
@@ -55,14 +55,14 @@ export default function Navigation() {
                 alt="Skylane Homes Logo" 
                 className={cn(
                   "h-12 w-auto object-contain transition-all md:h-14",
-                  isScrolled ? "brightness-100 drop-shadow-md" : "brightness-110 drop-shadow-[0_2px_8px_rgba(251,191,36,0.3)]"
+                  isScrolled ? "brightness-100 drop-shadow-md" : "brightness-110 drop-shadow-[0_2px_10px_rgba(96,165,250,0.5)]"
                 )}
               />
               <span className={cn(
                 "text-xl font-bold transition-all duration-300",
                 isScrolled 
                   ? "bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent" 
-                  : "bg-gradient-to-r from-amber-200 to-yellow-100 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(251,191,36,0.3)]"
+                  : "bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(251,191,36,0.4)]"
               )}>
                 Skylane Homes
               </span>
