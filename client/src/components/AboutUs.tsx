@@ -40,7 +40,7 @@ export default function AboutUs() {
             About Us
           </h2>
           <p className="text-lg text-muted-foreground" data-testid="text-about-tagline">
-            Building dreams, one home at a time
+            Creating Homes, Cultivating Happiness
           </p>
         </div>
         
