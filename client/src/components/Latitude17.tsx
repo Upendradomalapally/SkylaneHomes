@@ -3,29 +3,29 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Building2, Home as HomeIcon, Sparkles, Plane, Scale, ShoppingBag } from "lucide-react";
 import buildingImage from "@assets/latitude17-building.jpeg";
-import interiorImage from "@assets/generated_images/Luxury_apartment_interior_living_325e7dde.png";
-import amenitiesImage from "@assets/generated_images/Premium_apartment_amenities_showcase_076d3d8d.png";
-import bedroomImage from "@assets/generated_images/Luxury_apartment_bedroom_interior_df3da1d1.png";
+import interiorImage from "@assets/stock_images/modern_luxury_apartm_26101b5c.jpg";
+import amenitiesImage from "@assets/stock_images/modern_luxury_apartm_a03d2b68.jpg";
+import bedroomImage from "@assets/stock_images/luxury_apartment_bed_dec761f3.jpg";
 
 export default function Latitude17() {
   const features = [
     { icon: Building2, label: "Modern Architecture", value: "Contemporary Design" },
-    { icon: HomeIcon, label: "Unit Types", value: "2, 3 & 4 BHK" },
+    { icon: HomeIcon, label: "Unit Types", value: "2 BHK" },
     { icon: MapPin, label: "Location", value: "17° Coordinate" },
     { icon: Sparkles, label: "Premium Amenities", value: "World-Class Facilities" }
   ];
 
   const amenities = [
-    "Fully-Equipped Gymnasium",
+    "Gym",
     "Indoor Play Area / Party Hall",
     "Totlot / Kids Play Area",
     "Bio Environment",
-    "Landscaped Park",
+    "Landscaped Park (Opposite)",
     "Elevator / Lift Access",
     "24/7 CCTV Surveillance",
-    "Power Backup for Uninterrupted Electricity",
+    "Power Backup for Common Areas",
     "Open Terrace Yoga Studio",
-    "Reserved Parking for Residents & Guests"
+    "Reserved Parking for Residents"
   ];
 
   const locationHighlights = [

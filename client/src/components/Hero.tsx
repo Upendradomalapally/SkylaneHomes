@@ -12,10 +12,11 @@ export default function Hero() {
   return (
     <div className="relative h-screen w-full overflow-hidden">
       <div 
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center md:bg-fixed"
         style={{ 
           backgroundImage: `url(${heroImage})`,
-          backgroundAttachment: "fixed"
+          backgroundPosition: 'center center',
+          backgroundSize: 'cover'
         }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70" />
@@ -33,7 +34,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mb-6 flex items-center justify-center gap-2"
           >
-            <Home className="h-8 w-8 text-primary" />
+            <Home className="h-8 w-8 text-yellow-500" />
             <h3 className="text-2xl font-medium text-white md:text-3xl">Skylane Homes</h3>
           </motion.div>
           
