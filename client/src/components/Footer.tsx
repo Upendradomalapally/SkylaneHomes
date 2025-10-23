@@ -1,4 +1,4 @@
-import { Home, Mail, Phone, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Home, Mail, Phone, Facebook, Twitter, Instagram, Linkedin, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Footer() {
@@ -70,7 +70,11 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2" data-testid="footer-phone">
                 <Phone className="mt-1 h-5 w-5 text-primary" />
-                <span className="text-muted-foreground">+1 (555) 123-4567</span>
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">+91 720-787-5252</span>
+                  <br />
+                  <span className="text-muted-foreground">+91 720-778-5252</span>
+                </div>
               </li>
             </ul>
           </div>
@@ -84,9 +88,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t pt-8 text-center text-muted-foreground">
-          <p data-testid="text-copyright">
-            © {currentYear} Skylane Homes. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-4">
+            <p data-testid="text-copyright">
+              © {currentYear} Skylane Homes. All rights reserved.
+            </p>
+            <span className="hidden sm:inline">•</span>
+            <p className="flex items-center gap-1.5" data-testid="text-designer">
+              Designed with <Heart className="h-4 w-4 fill-red-500 text-red-500" /> by Upendra Domalapally
+            </p>
+          </div>
         </div>
       </div>
     </footer>

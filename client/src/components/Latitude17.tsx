@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Building2, Home as HomeIcon, Sparkles } from "lucide-react";
+import buildingImage from "@assets/latitude17-building.jpeg";
 import interiorImage from "@assets/generated_images/Luxury_apartment_interior_living_325e7dde.png";
 import amenitiesImage from "@assets/generated_images/Premium_apartment_amenities_showcase_076d3d8d.png";
 import bedroomImage from "@assets/generated_images/Luxury_apartment_bedroom_interior_df3da1d1.png";
@@ -63,49 +64,66 @@ export default function Latitude17() {
           ))}
         </div>
 
-        <div className="mb-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mb-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="overflow-hidden rounded-lg"
-            data-testid="image-interior"
+            className="overflow-hidden rounded-lg mb-6"
+            data-testid="image-building"
           >
             <img 
-              src={interiorImage} 
-              alt="Luxury apartment interior" 
+              src={buildingImage} 
+              alt="Latitude 17° Apartment Building" 
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
             />
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="overflow-hidden rounded-lg"
-            data-testid="image-amenities"
-          >
-            <img 
-              src={amenitiesImage} 
-              alt="Premium amenities" 
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-            />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="overflow-hidden rounded-lg"
-            data-testid="image-bedroom"
-          >
-            <img 
-              src={bedroomImage} 
-              alt="Luxury bedroom" 
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-            />
-          </motion.div>
+          
+          <div className="grid gap-6 md:grid-cols-3">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="overflow-hidden rounded-lg"
+              data-testid="image-interior"
+            >
+              <img 
+                src={interiorImage} 
+                alt="Luxury apartment interior" 
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="overflow-hidden rounded-lg"
+              data-testid="image-amenities"
+            >
+              <img 
+                src={amenitiesImage} 
+                alt="Premium amenities" 
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="overflow-hidden rounded-lg"
+              data-testid="image-bedroom"
+            >
+              <img 
+                src={bedroomImage} 
+                alt="Luxury bedroom" 
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </motion.div>
+          </div>
         </div>
 
         <motion.div

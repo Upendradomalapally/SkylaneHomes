@@ -123,14 +123,26 @@ export default function ContactForm() {
             <Phone className="mt-1 h-5 w-5 text-primary" />
             <div>
               <p className="font-semibold">Phone</p>
-              <p className="text-muted-foreground">+91 720-787-5252</p>
+              <div className="space-y-1">
+                <p className="text-muted-foreground">+91 720-787-5252</p>
+                <p className="text-muted-foreground">+91 720-778-5252</p>
+              </div>
             </div>
           </div>
           <div className="flex items-start gap-3" data-testid="contact-info-address">
             <MapPin className="mt-1 h-5 w-5 text-primary" />
             <div>
               <p className="font-semibold">Visit Us</p>
-              <p className="text-muted-foreground">123 Construction Ave, Suite 500</p>
+              <a 
+                href="https://maps.app.goo.gl/rebBH3VTEqJ9A4EM6?g_st=aw" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                HUDA COLONY, SHAMSHABAD,<br />
+                RAJIV GANDHI INTERNATIONAL AIRPORT,<br />
+                HYDERABAD
+              </a>
             </div>
           </div>
         </div>

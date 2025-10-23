@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Home, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import logoImage from "@assets/Skylane-Homes-2_1761209893917.png";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,13 +47,14 @@ export default function Navigation() {
           <div className="flex h-16 items-center justify-between md:h-20">
             <button 
               onClick={() => scrollToSection("home")}
-              className="flex items-center gap-2 hover-elevate rounded-md px-3 py-2"
+              className="flex items-center gap-3 hover-elevate rounded-md px-3 py-2"
               data-testid="button-logo"
             >
-              <Home className={cn(
-                "h-6 w-6 transition-colors",
-                isScrolled ? "text-primary" : "text-white"
-              )} />
+              <img 
+                src={logoImage} 
+                alt="Skylane Homes Logo" 
+                className="h-10 w-10 object-contain"
+              />
               <span className={cn(
                 "text-xl font-bold transition-colors",
                 isScrolled ? "text-foreground" : "text-white"
