@@ -66,7 +66,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2" data-testid="footer-email">
                 <Mail className="mt-1 h-5 w-5 text-primary" />
-                <span className="text-muted-foreground">info@skylanehomes.com</span>
+                <div className="space-y-1">
+                  <span className="text-muted-foreground">info@skylanehomes.com</span>
+                  <br />
+                  <span className="text-muted-foreground">skylanehomes.sh@gmail.com</span>
+                </div>
               </li>
               <li className="flex items-start gap-2" data-testid="footer-phone">
                 <Phone className="mt-1 h-5 w-5 text-primary" />

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import logoImage from "@assets/Skylane-Homes-2_1761209893917.png";
+import logoImage from "@assets/logo-transparent.png";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -53,7 +53,10 @@ export default function Navigation() {
               <img 
                 src={logoImage} 
                 alt="Skylane Homes Logo" 
-                className="h-10 w-10 object-contain"
+                className={cn(
+                  "h-14 w-14 object-contain transition-all",
+                  isScrolled ? "brightness-100" : "brightness-110"
+                )}
               />
               <span className={cn(
                 "text-xl font-bold transition-colors",

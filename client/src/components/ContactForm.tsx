@@ -79,7 +79,7 @@ export default function ContactForm() {
             <Input
               id="phone"
               type="tel"
-              placeholder="+1 (555) 000-0000"
+              placeholder="+91 98765 43210"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               required
@@ -116,7 +116,10 @@ export default function ContactForm() {
             <Mail className="mt-1 h-5 w-5 text-primary" />
             <div>
               <p className="font-semibold">Email</p>
-              <p className="text-muted-foreground">info@skylanehomes.com</p>
+              <div className="space-y-1">
+                <p className="text-muted-foreground">info@skylanehomes.com</p>
+                <p className="text-muted-foreground">skylanehomes.sh@gmail.com</p>
+              </div>
             </div>
           </div>
           <div className="flex items-start gap-3" data-testid="contact-info-phone">
