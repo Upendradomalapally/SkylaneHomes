@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Building2, Home as HomeIcon, Sparkles } from "lucide-react";
+import { MapPin, Building2, Home as HomeIcon, Sparkles, Plane, Scale, ShoppingBag } from "lucide-react";
 import buildingImage from "@assets/latitude17-building.jpeg";
 import interiorImage from "@assets/generated_images/Luxury_apartment_interior_living_325e7dde.png";
 import amenitiesImage from "@assets/generated_images/Premium_apartment_amenities_showcase_076d3d8d.png";
@@ -16,14 +16,22 @@ export default function Latitude17() {
   ];
 
   const amenities = [
-    "Infinity Swimming Pool",
-    "State-of-the-art Gym",
-    "Rooftop Lounge",
-    "24/7 Security",
-    "Smart Home Systems",
-    "Landscaped Gardens",
-    "Children's Play Area",
-    "Yoga & Meditation Zone"
+    "Gym",
+    "Indoor play area/party hall",
+    "Totlot",
+    "Bio environment",
+    "Park",
+    "Lift",
+    "24/7 CCTV surveillance",
+    "Power backup systems for uninterrupted electricity",
+    "Open terrace Yoga studio",
+    "Reserved parking spaces for residents and guests"
+  ];
+
+  const locationHighlights = [
+    { label: "Airport", distance: "Within 7 kms" },
+    { label: "Upcoming State High Court", distance: "Within 5 kms" },
+    { label: "Shopping Mall", distance: "Within 5 kms" }
   ];
 
   return (
@@ -134,7 +142,7 @@ export default function Latitude17() {
         >
           <Card className="p-8 md:p-12" data-testid="card-amenities">
             <h3 className="mb-8 text-3xl font-bold md:text-4xl">World-Class Amenities</h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {amenities.map((amenity, index) => (
                 <motion.div
                   key={amenity}
@@ -149,6 +157,68 @@ export default function Latitude17() {
                   <span className="text-lg">{amenity}</span>
                 </motion.div>
               ))}
+            </div>
+          </Card>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-8"
+        >
+          <Card className="p-8 md:p-12" data-testid="card-location">
+            <h3 className="mb-8 text-3xl font-bold md:text-4xl">Prime Location</h3>
+            <div className="grid gap-6 md:grid-cols-3">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="flex items-start gap-4"
+                data-testid="location-airport"
+              >
+                <div className="rounded-full bg-primary/10 p-3">
+                  <Plane className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h4 className="mb-1 text-xl font-semibold">Airport</h4>
+                  <p className="text-muted-foreground">Within 7 kms</p>
+                </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                viewport={{ once: true }}
+                className="flex items-start gap-4"
+                data-testid="location-court"
+              >
+                <div className="rounded-full bg-primary/10 p-3">
+                  <Scale className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h4 className="mb-1 text-xl font-semibold">Upcoming State High Court</h4>
+                  <p className="text-muted-foreground">Within 5 kms</p>
+                </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                viewport={{ once: true }}
+                className="flex items-start gap-4"
+                data-testid="location-mall"
+              >
+                <div className="rounded-full bg-primary/10 p-3">
+                  <ShoppingBag className="h-6 w-6 text-primary" />
+                </div>
+                <div>
+                  <h4 className="mb-1 text-xl font-semibold">Shopping Mall</h4>
+                  <p className="text-muted-foreground">Within 5 kms</p>
+                </div>
+              </motion.div>
             </div>
           </Card>
         </motion.div>

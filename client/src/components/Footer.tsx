@@ -67,7 +67,7 @@ export default function Footer() {
               <li className="flex items-start gap-2" data-testid="footer-email">
                 <Mail className="mt-1 h-5 w-5 text-primary" />
                 <div className="space-y-1">
-                  <span className="text-muted-foreground">info@skylanehomes.com</span>
+                  <span className="text-muted-foreground">yourhome@skylanehomes.com</span>
                   <br />
                   <span className="text-muted-foreground">skylanehomes.sh@gmail.com</span>
                 </div>

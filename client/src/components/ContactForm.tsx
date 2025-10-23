@@ -117,7 +117,7 @@ export default function ContactForm() {
             <div>
               <p className="font-semibold">Email</p>
               <div className="space-y-1">
-                <p className="text-muted-foreground">info@skylanehomes.com</p>
+                <p className="text-muted-foreground">yourhome@skylanehomes.com</p>
                 <p className="text-muted-foreground">skylanehomes.sh@gmail.com</p>
               </div>
             </div>
