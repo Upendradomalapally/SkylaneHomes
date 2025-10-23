@@ -19,11 +19,17 @@ export default function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+    
+    const emailBody = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0APhone: ${formData.phone}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+    const mailtoLink = `mailto:skylanehomes.sh@gmail.com?subject=Contact Form Submission from ${encodeURIComponent(formData.name)}&body=${emailBody}`;
+    
+    window.location.href = mailtoLink;
+    
     toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
+      title: "Opening Email Client",
+      description: "Your message will be sent to skylanehomes.sh@gmail.com",
     });
+    
     setFormData({ name: "", email: "", phone: "", message: "" });
   };
 
